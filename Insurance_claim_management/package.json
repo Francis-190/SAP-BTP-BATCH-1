@@ -15,7 +15,8 @@
     "@sap/cds-dk": "^9"
   },
   "scripts": {
-    "start": "cds-serve"
+    "start": "cds-serve",
+    "watch": "cds watch"
   },
   "private": true,
   "cds": {
@@ -28,12 +29,64 @@
           "kind": "hana"
         }
       },
-      "[production]": {
-        "auth": "dummy"
+      "auth": {
+        "[development]": {
+          "kind": "mocked",
+          "users": {
+            "alice": {
+              "password": "alice",
+              "roles": [
+                "ClaimsAdjuster"
+              ]
+            },
+            "bob": {
+              "password": "bob",
+              "roles": [
+                "Investigator"
+              ]
+            },
+            "carol": {
+              "password": "carol",
+              "roles": [
+                "Approver"
+              ]
+            },
+            "dave": {
+              "password": "dave",
+              "roles": [
+                "PayoutManager"
+              ]
+            },
+            "erin": {
+              "password": "erin",
+              "roles": [
+                "Admin"
+              ]
+            },
+            "super": {
+              "password": "super",
+              "roles": [
+                "ClaimsAdjuster",
+                "Investigator",
+                "Approver",
+                "PayoutManager",
+                "Admin"
+              ]
+            }
+          }
+        },
+        "[production]": {
+          "kind": "dummy"
+        }
       },
       "destinations": true,
       "html5-repo": true,
-      "workzone": true
+      "workzone": true,
+      "[production]": {
+        "auth": {
+          "kind": "xsuaa"
+        }
+      }
     },
     "server": {
       "index": true

@@ -18,7 +18,7 @@ build-parameters:
         - cp -r app/claimsure app/router/webapp/claimsure
 
 modules:
- 
+
   - name: Insurance_claim_management-srv
     type: nodejs
     path: gen/srv
@@ -41,10 +41,9 @@ modules:
     path: gen/db
     requires:
       - name: Insurance_claim_management-db
-      
+
     parameters:
       buildpack: nodejs_buildpack
-
 
   - name: Insurance_claim_management
     type: approuter.nodejs
@@ -86,6 +85,7 @@ modules:
           content-target: true
           config:
             HTML5Runtime_enabled: true
+      - name: Insurance_claim_management-auth
     parameters:
       config:
         destinations:
@@ -106,7 +106,8 @@ modules:
         - rm -f claimsure.zip
         - zip -qr claimsure.zip . -x "./claimsure.zip" "./node_modules/*" "./.git/*"
       build-result: .
-      supported-platforms: []
+      supported-platforms:
+        []
   - name: Insurance_claim_management-destinations
     type: com.sap.application.content
     requires:
@@ -118,6 +119,10 @@ modules:
       - name: Insurance_claim_management-destination
         parameters:
           content-target: true
+      - name: Insurance_claim_management-auth
+        parameters:
+          service-key:
+            name: Insurance_claim_management-auth-key
     build-parameters:
       no-source: true
     parameters:
@@ -128,6 +133,11 @@ modules:
             - Name: Insurance_claim_management-html5-repository
               ServiceInstanceName: Insurance_claim_management-html5-repo-host
               ServiceKeyName: Insurance_claim_management-html5-repo-host-key
+              sap.cloud.service: Insurance_claim_management.service
+            - Name: Insurance_claim_management-auth
+              Authentication: OAuth2UserTokenExchange
+              ServiceInstanceName: Insurance_claim_management-auth
+              ServiceKeyName: Insurance_claim_management-auth-key
               sap.cloud.service: Insurance_claim_management.service
 
 resources:
@@ -143,6 +153,27 @@ resources:
             - https://*~{app-api/app-uri}/**
         tenant-mode: dedicated
         xsappname: Insurance_claim_management-${org}-${space}
+        role-collections:
+          - name: 'Admin (Insurance_claim_management ${org}-${space})'
+            description: 'generated'
+            role-template-references:
+              - '$XSAPPNAME.Admin'
+          - name: 'Approver (Insurance_claim_management ${org}-${space})'
+            description: 'generated'
+            role-template-references:
+              - '$XSAPPNAME.Approver'
+          - name: 'ClaimsAdjuster (Insurance_claim_management ${org}-${space})'
+            description: 'generated'
+            role-template-references:
+              - '$XSAPPNAME.ClaimsAdjuster'
+          - name: 'Investigator (Insurance_claim_management ${org}-${space})'
+            description: 'generated'
+            role-template-references:
+              - '$XSAPPNAME.Investigator'
+          - name: 'PayoutManager (Insurance_claim_management ${org}-${space})'
+            description: 'generated'
+            role-template-references:
+              - '$XSAPPNAME.PayoutManager'
       path: ./xs-security.json
       service: xsuaa
       service-plan: application
@@ -160,6 +191,8 @@ resources:
     parameters:
       service: destination
       service-plan: lite
+      config:
+        HTML5Runtime_enabled: true
     requires:
       - name: srv-api
 

@@ -6,6 +6,26 @@
     {
       "name": "uaa.user",
       "description": "UAA"
+    },
+    {
+      "name": "$XSAPPNAME.Admin",
+      "description": "Admin"
+    },
+    {
+      "name": "$XSAPPNAME.Approver",
+      "description": "Approver"
+    },
+    {
+      "name": "$XSAPPNAME.ClaimsAdjuster",
+      "description": "ClaimsAdjuster"
+    },
+    {
+      "name": "$XSAPPNAME.Investigator",
+      "description": "Investigator"
+    },
+    {
+      "name": "$XSAPPNAME.PayoutManager",
+      "description": "PayoutManager"
     }
   ],
   "role-templates": [
@@ -16,5 +36,6 @@
         "uaa.user"
       ]
     }
-  ]
+  ],
+  "attributes": []
 }
